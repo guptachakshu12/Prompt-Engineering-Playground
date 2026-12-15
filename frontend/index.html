@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptLab AI | Prompt Engineering Playground</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            <h2>PromptLab<span> AI</span></h2>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-section="playground">
+                <span>⌘</span> Playground
+            </a>
+            <a href="#" class="nav-link" data-section="comparison">
+                <span>⇄</span> Compare Prompts
+            </a>
+            <a href="#" class="nav-link" data-section="sweep">
+                <span>⚙</span> Parameter Sweep
+            </a>
+            <a href="#" class="nav-link" data-section="library">
+                <span>▤</span> Prompt Library
+            </a>
+            <a href="#" class="nav-link" data-section="history">
+                <span>◷</span> Execution History
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                Backend Connected
+            </div>
+            <p>PromptLab AI v1.0</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="page-title">AI Playground</h2>
+                <p>Experiment, optimize and manage your prompts.</p>
+            </div>
+            <div class="topbar-right">
+                <span class="api-status">● API Status</span>
+            </div>
+        </header>
+
+        <!-- Playground -->
+        <section id="playground" class="page-section active">
+
+            <div class="section-heading">
+                <h2>Prompt Playground</h2>
+                <p>Design prompts and experiment with LLM parameters.</p>
+            </div>
+
+            <div class="workspace-grid">
+
+                <!-- LEFT: Prompt Editor -->
+                <div class="panel prompt-panel">
+                    <div class="panel-header">
+                        <h3>Prompt Editor</h3>
+                        <span class="panel-tag">INPUT</span>
+                    </div>
+
+                    <label for="system-prompt">System Prompt</label>
+                    <textarea id="system-prompt"
+                        placeholder="Define the AI's role and behavior..."></textarea>
+
+                    <label for="user-prompt">User Prompt</label>
+                    <textarea id="user-prompt"
+                        placeholder="Enter your prompt here..."></textarea>
+
+                    <div class="prompt-footer">
+                        <span>Configure your prompt and generate a response.</span>
+                        <button id="generate-btn" class="primary-btn">
+                            ✦ Generate Response
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MIDDLE: AI Response -->
+                <div class="panel output-panel">
+                    <div class="panel-header">
+                        <h3>AI Response</h3>
+                        <span class="output-status">Ready</span>
+                    </div>
+
+                    <div id="output-content" class="output-content">
+                        <div class="empty-state">
+                            <span>✧</span>
+                            <h3>Your response will appear here</h3>
+                            <p>Enter a prompt and click Generate Response.</p>
+                        </div>
+                    </div>
+
+                    <div id="metrics-container" class="metrics-container">
+                        <div class="metric">
+                            <span>Latency</span>
+                            <strong id="latency">--</strong>
+                        </div>
+                        <div class="metric">
+                            <span>Tokens</span>
+                            <strong id="tokens">--</strong>
+                        </div>
+                        <div class="metric">
+                            <span>Execution ID</span>
+                            <strong id="execution-id">--</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Model Configuration -->
+                <aside class="panel configuration-panel">
+
+                    <div class="panel-header">
+                        <h3>Configuration</h3>
+                        <span class="panel-tag">MODEL</span>
+                    </div>
+
+                    <div class="config-group">
+                        <label for="model-select">AI Model</label>
+                        <select id="model-select">
+                            <option value="gemini">Gemini</option>
+                        </select>
+                    </div>
+
+                    <div class="config-divider"></div>
+
+                    <h4>Model Parameters</h4>
+                    <p class="config-description">
+                        Adjust how the AI generates responses.
+                    </p>
+
+                    <div class="parameter-group">
+                        <label for="temperature">
+                            Temperature
+                            <span id="temperature-value">0.7</span>
+                        </label>
+                        <input type="range" id="temperature"
+                            min="0" max="2" step="0.1" value="0.7">
+                        <div class="range-labels">
+                            <span>Precise</span>
+                            <span>Creative</span>
+                        </div>
+                    </div>
+
+                    <div class="parameter-group">
+                        <label for="top-p">
+                            Top P
+                            <span id="top-p-value">0.9</span>
+                        </label>
+                        <input type="range" id="top-p"
+                            min="0" max="1" step="0.05" value="0.9">
+                        <div class="range-labels">
+                            <span>Focused</span>
+                            <span>Diverse</span>
+                        </div>
+                    </div>
+
+                    <div class="parameter-group">
+                        <label for="max-tokens">Max Tokens</label>
+                        <input type="number" id="max-tokens"
+                            min="1" value="300">
+                        <small>Maximum length of the generated response.</small>
+                    </div>
+
+                    <div class="config-divider"></div>
+
+                    <div class="config-info">
+                        <span class="info-icon">ⓘ</span>
+                        <p>
+                            Model parameters control the creativity,
+                            diversity and length of AI responses.
+                        </p>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- Comparison -->
+        <section id="comparison" class="page-section">
+            <div class="section-heading">
+                <h2>Compare Prompts</h2>
+                <p>Run two prompts and compare their responses.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="panel">
+                    <h3>Prompt A</h3>
+                    <textarea id="compare-prompt-a"
+                        placeholder="Enter first prompt..."></textarea>
+                </div>
+
+                <div class="panel">
+                    <h3>Prompt B</h3>
+                    <textarea id="compare-prompt-b"
+                        placeholder="Enter second prompt..."></textarea>
+                </div>
+            </div>
+
+            <button id="compare-btn" class="primary-btn">
+                ⇄ Compare Responses
+            </button>
+
+            <div id="comparison-results" class="comparison-grid"></div>
+        </section>
+
+        <!-- Parameter Sweep -->
+        <section id="sweep" class="page-section">
+            <div class="section-heading">
+                <h2>Parameter Sweep</h2>
+                <p>Experiment with different model configurations.</p>
+            </div>
+
+            <div class="panel">
+                <label for="sweep-prompt">Prompt</label>
+                <textarea id="sweep-prompt"
+                    placeholder="Enter prompt for experiments..."></textarea>
+
+                <label for="sweep-parameter">Parameter to test</label>
+                <select id="sweep-parameter">
+                    <option value="temperature">Temperature</option>
+                    <option value="top_p">Top P</option>
+                </select>
+
+                <label for="sweep-values">Parameter values (comma separated)</label>
+                <input type="text" id="sweep-values"
+                    placeholder="0.2, 0.5, 0.7, 1.0">
+
+                <button id="sweep-btn" class="primary-btn">
+                    Run Experiments
+                </button>
+
+                <div id="sweep-results"></div>
+            </div>
+        </section>
+
+        <!-- Prompt Library -->
+        <section id="library" class="page-section">
+            <div class="section-heading">
+                <h2>Prompt Library</h2>
+                <p>Manage saved prompts, templates and versions.</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Saved Prompts</h3>
+                    <button id="add-prompt-btn" class="primary-btn">
+                        + New Prompt
+                    </button>
+                </div>
+
+                <input type="text" id="prompt-search"
+                    placeholder="Search saved prompts...">
+
+                <div id="prompt-list"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Built-in Templates</h3>
+                <div id="template-list"></div>
+            </div>
+        </section>
+
+        <!-- History -->
+        <section id="history" class="page-section">
+            <div class="section-heading">
+                <h2>Execution History</h2>
+                <p>Review your previous prompt executions.</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Previous Executions</h3>
+                    <button id="refresh-history" class="secondary-btn">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div id="history-list"></div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/playground.js"></script>
+<script src="js/comparison.js"></script>
+<script src="js/sweep.js"></script>
+<script src="js/library.js"></script>
+<script src="js/history.js"></script>
+
+</body>
+</html>
