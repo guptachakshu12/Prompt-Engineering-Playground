@@ -6,8 +6,10 @@ from backend.config import Config
 from backend.routes.health import health_bp
 from backend.routes.generate import generate_bp
 from backend.routes.prompts import prompts_bp
+from backend.routes.templates import templates_bp
+from backend.routes.compare import compare_bp
+from backend.routes.history import history_bp
 from backend.database.db import init_db
-
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -24,7 +26,11 @@ def create_app():
     app.config.from_object(Config)
     app.register_blueprint(health_bp)
     app.register_blueprint(generate_bp)  
-    app.register_blueprint(prompts_bp)  
+    app.register_blueprint(prompts_bp)
+    app.register_blueprint(templates_bp)  
+    app.register_blueprint(compare_bp)
+    app.register_blueprint(history_bp)
+
 
     # Initialize SQLite database
     with app.app_context():
