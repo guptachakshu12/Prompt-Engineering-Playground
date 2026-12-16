@@ -9,6 +9,7 @@ from backend.routes.prompts import prompts_bp
 from backend.routes.templates import templates_bp
 from backend.routes.compare import compare_bp
 from backend.routes.history import history_bp
+from backend.routes.sweep import sweep_bp
 from backend.database.db import init_db
 
 
@@ -30,6 +31,7 @@ def create_app():
     app.register_blueprint(templates_bp)  
     app.register_blueprint(compare_bp)
     app.register_blueprint(history_bp)
+    app.register_blueprint(sweep_bp)
 
 
     # Initialize SQLite database
