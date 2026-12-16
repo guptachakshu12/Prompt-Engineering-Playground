@@ -330,9 +330,13 @@ input[type="number"] {
 
 /* CONFIGURATION PANEL */
 
-.configuration-panel {
+.workspace-grid > .configuration-panel {
     position: sticky;
     top: 22px;
+}
+
+#comparison > .configuration-panel {
+    position: static;
 }
 
 .configuration-panel .panel-header h3 {
@@ -650,4 +654,202 @@ button:disabled {
     .panel {
         padding: 17px;
     }
+}
+
+
+/* AI Markdown Response Styling */
+.ai-response {
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+.ai-response h1,
+.ai-response h2,
+.ai-response h3 {
+    margin: 16px 0 10px;
+}
+
+.ai-response strong {
+    font-weight: 700;
+}
+
+.ai-response ul,
+.ai-response ol {
+    padding-left: 24px;
+    margin: 10px 0;
+}
+
+.ai-response li {
+    margin-bottom: 6px;
+}
+
+.ai-response code {
+    background: #25283b;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.ai-response pre {
+    background: #171a2b;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.ai-response pre code {
+    background: transparent;
+    padding: 0;
+}
+
+
+/* Markdown AI Response Styling */
+
+.ai-response {
+    line-height: 1.7;
+    overflow-wrap: break-word;
+    color: #d1d5db;
+}
+
+.ai-response p {
+    margin: 10px 0;
+}
+
+.ai-response h1,
+.ai-response h2,
+.ai-response h3 {
+    margin: 18px 0 10px;
+    color: #ffffff;
+}
+
+.ai-response strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.ai-response ul,
+.ai-response ol {
+    padding-left: 24px;
+    margin: 12px 0;
+}
+
+.ai-response li {
+    margin-bottom: 7px;
+}
+
+.ai-response code {
+    background: #25283b;
+    padding: 3px 6px;
+    border-radius: 5px;
+    color: #c4b5fd;
+}
+
+.ai-response pre {
+    background: #171a2b;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.ai-response pre code {
+    background: transparent;
+    padding: 0;
+    color: #e2e8f0;
+}
+
+.ai-response blockquote {
+    border-left: 3px solid #818cf8;
+    padding-left: 14px;
+    margin: 12px 0;
+    color: #a5b4fc;
+}
+
+.ai-response a {
+    color: #a5b4fc;
+    text-decoration: underline;
+}
+
+
+/* Prompt Technique and Template Selector */
+
+.template-selector {
+    margin-bottom: 20px;
+}
+
+.template-selector .config-group {
+    margin-bottom: 14px;
+}
+
+.template-selector select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border-color, #343b50);
+    border-radius: 8px;
+    background: var(--panel-bg, #171d2d);
+    color: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.template-selector select:focus {
+    border-color: #8172f5;
+}
+
+.template-selector select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#template-description {
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.template-variables {
+    margin-top: 15px;
+}
+
+.template-variables h4 {
+    margin-bottom: 8px;
+}
+
+.template-variables p {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 12px;
+}
+
+.template-variables input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border-color, #343b50);
+    background: var(--panel-bg, #171d2d);
+    color: inherit;
+}
+
+/* Comparison Results Layout */
+
+.comparison-results-section {
+    margin-top: 35px;
+}
+
+.comparison-result-card .comparison-prompt {
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.comparison-result-card .comparison-output {
+    margin-top: 18px;
+    margin-bottom: 20px;
+}
+
+.comparison-result-card .comparison-output > strong {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.copy-comparison-response {
+    margin-top: 15px;
 }

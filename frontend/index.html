@@ -50,6 +50,7 @@
     <!-- Main Content -->
     <main class="main-content">
 
+        <!-- Topbar -->
         <header class="topbar">
             <div>
                 <h2 id="page-title">AI Playground</h2>
@@ -60,7 +61,7 @@
             </div>
         </header>
 
-        <!-- Playground -->
+        <!-- ================= PLAYGROUND ================= -->
         <section id="playground" class="page-section active">
 
             <div class="section-heading">
@@ -70,12 +71,45 @@
 
             <div class="workspace-grid">
 
-                <!-- LEFT: Prompt Editor -->
+                <!-- Prompt Editor -->
                 <div class="panel prompt-panel">
+
                     <div class="panel-header">
                         <h3>Prompt Editor</h3>
                         <span class="panel-tag">INPUT</span>
                     </div>
+
+                    <!-- Technique and Template Selection -->
+                    <div class="template-selector">
+
+                        <div class="config-group">
+                            <label for="technique-select">Prompt Technique</label>
+                            <select id="technique-select">
+                                <option value="">Select a technique</option>
+                                <option value="Zero-shot">Zero-shot</option>
+                                <option value="Few-shot">Few-shot</option>
+                                <option value="Chain-of-thought">Chain-of-thought</option>
+                                <option value="Role-based">Role-based</option>
+                                <option value="Output-format control">Output-format control</option>
+                            </select>
+                        </div>
+
+                        <div class="config-group">
+                            <label for="template-select">Predefined Template</label>
+                            <select id="template-select" disabled>
+                                <option value="">Select a technique first</option>
+                            </select>
+                        </div>
+
+                        <div id="template-description" class="config-description">
+                            Select a technique to explore its templates.
+                        </div>
+
+                        <div id="template-variables" class="template-variables"></div>
+
+                    </div>
+
+                    <div class="config-divider"></div>
 
                     <label for="system-prompt">System Prompt</label>
                     <textarea id="system-prompt"
@@ -91,10 +125,12 @@
                             ✦ Generate Response
                         </button>
                     </div>
+
                 </div>
 
-                <!-- MIDDLE: AI Response -->
+                <!-- AI Response -->
                 <div class="panel output-panel">
+
                     <div class="panel-header">
                         <h3>AI Response</h3>
                         <span class="output-status">Ready</span>
@@ -109,22 +145,26 @@
                     </div>
 
                     <div id="metrics-container" class="metrics-container">
+
                         <div class="metric">
                             <span>Latency</span>
                             <strong id="latency">--</strong>
                         </div>
+
                         <div class="metric">
                             <span>Tokens</span>
                             <strong id="tokens">--</strong>
                         </div>
+
                         <div class="metric">
                             <span>Execution ID</span>
                             <strong id="execution-id">--</strong>
                         </div>
+
                     </div>
                 </div>
 
-                <!-- RIGHT: Model Configuration -->
+                <!-- Model Configuration -->
                 <aside class="panel configuration-panel">
 
                     <div class="panel-header">
@@ -142,6 +182,7 @@
                     <div class="config-divider"></div>
 
                     <h4>Model Parameters</h4>
+
                     <p class="config-description">
                         Adjust how the AI generates responses.
                     </p>
@@ -151,8 +192,10 @@
                             Temperature
                             <span id="temperature-value">0.7</span>
                         </label>
+
                         <input type="range" id="temperature"
                             min="0" max="2" step="0.1" value="0.7">
+
                         <div class="range-labels">
                             <span>Precise</span>
                             <span>Creative</span>
@@ -164,8 +207,10 @@
                             Top P
                             <span id="top-p-value">0.9</span>
                         </label>
+
                         <input type="range" id="top-p"
                             min="0" max="1" step="0.05" value="0.9">
+
                         <div class="range-labels">
                             <span>Focused</span>
                             <span>Diverse</span>
@@ -174,8 +219,10 @@
 
                     <div class="parameter-group">
                         <label for="max-tokens">Max Tokens</label>
+
                         <input type="number" id="max-tokens"
                             min="1" value="300">
+
                         <small>Maximum length of the generated response.</small>
                     </div>
 
@@ -194,74 +241,341 @@
             </div>
         </section>
 
-        <!-- Comparison -->
+        <!-- ================= COMPARE PROMPTS ================= -->
         <section id="comparison" class="page-section">
+
             <div class="section-heading">
                 <h2>Compare Prompts</h2>
-                <p>Run two prompts and compare their responses.</p>
+                <p>
+                    Compare different prompting techniques using
+                    the same AI model and configuration.
+                </p>
             </div>
 
+            <!-- Prompt Editors -->
             <div class="comparison-grid">
-                <div class="panel">
-                    <h3>Prompt A</h3>
+
+                <!-- PROMPT A -->
+                <div class="panel prompt-panel">
+
+                    <div class="panel-header">
+                        <h3>Prompt A</h3>
+                        <span class="panel-tag">EXPERIMENT 1</span>
+                    </div>
+
+                    <div class="config-group">
+                        <label for="compare-technique-a">Prompt Technique</label>
+
+                        <select id="compare-technique-a">
+                            <option value="">Select a technique</option>
+                            <option value="Zero-shot">Zero-shot</option>
+                            <option value="Few-shot">Few-shot</option>
+                            <option value="Chain-of-thought">Chain-of-thought</option>
+                            <option value="Role-based">Role-based</option>
+                            <option value="Output-format control">Output-format control</option>
+                        </select>
+                    </div>
+
+                    <div class="config-group">
+                        <label for="compare-template-a">Predefined Template</label>
+
+                        <select id="compare-template-a" disabled>
+                            <option value="">Select a technique first</option>
+                        </select>
+                    </div>
+
+                    <label for="compare-system-a">System Prompt</label>
+
+                    <textarea id="compare-system-a"
+                        placeholder="Define the AI's role and behavior..."></textarea>
+
+                    <label for="compare-prompt-a">User Prompt</label>
+
                     <textarea id="compare-prompt-a"
-                        placeholder="Enter first prompt..."></textarea>
+                        placeholder="Enter your first prompt..."></textarea>
+
+                    <!-- Dynamic Variables for Prompt A -->
+                    <div id="compare-variables-a" class="template-variables"></div>
+
                 </div>
 
-                <div class="panel">
-                    <h3>Prompt B</h3>
+                <!-- PROMPT B -->
+                <div class="panel prompt-panel">
+
+                    <div class="panel-header">
+                        <h3>Prompt B</h3>
+                        <span class="panel-tag">EXPERIMENT 2</span>
+                    </div>
+
+                    <div class="config-group">
+                        <label for="compare-technique-b">Prompt Technique</label>
+
+                        <select id="compare-technique-b">
+                            <option value="">Select a technique</option>
+                            <option value="Zero-shot">Zero-shot</option>
+                            <option value="Few-shot">Few-shot</option>
+                            <option value="Chain-of-thought">Chain-of-thought</option>
+                            <option value="Role-based">Role-based</option>
+                            <option value="Output-format control">Output-format control</option>
+                        </select>
+                    </div>
+
+                    <div class="config-group">
+                        <label for="compare-template-b">Predefined Template</label>
+
+                        <select id="compare-template-b" disabled>
+                            <option value="">Select a technique first</option>
+                        </select>
+                    </div>
+
+                    <label for="compare-system-b">System Prompt</label>
+
+                    <textarea id="compare-system-b"
+                        placeholder="Define the AI's role and behavior..."></textarea>
+
+                    <label for="compare-prompt-b">User Prompt</label>
+
                     <textarea id="compare-prompt-b"
-                        placeholder="Enter second prompt..."></textarea>
+                        placeholder="Enter your second prompt..."></textarea>
+
+                    <!-- Dynamic Variables for Prompt B -->
+                    <div id="compare-variables-b" class="template-variables"></div>
+
                 </div>
+
             </div>
 
-            <button id="compare-btn" class="primary-btn">
-                ⇄ Compare Responses
-            </button>
+            <!-- Shared Model Configuration -->
+            <div class="panel configuration-panel">
 
-            <div id="comparison-results" class="comparison-grid"></div>
+                <div class="panel-header">
+                    <h3>Shared Model Configuration</h3>
+                    <span class="panel-tag">MODEL</span>
+                </div>
+
+                <div class="config-group">
+                    <label for="compare-model">AI Model</label>
+
+                    <select id="compare-model">
+                        <option value="gemini">Gemini</option>
+                    </select>
+                </div>
+
+                <div class="parameter-group">
+                    <label for="compare-temperature">
+                        Temperature
+                        <span id="compare-temperature-value">0.7</span>
+                    </label>
+
+                    <input type="range" id="compare-temperature"
+                        min="0" max="2" step="0.1" value="0.7">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="compare-top-p">
+                        Top P
+                        <span id="compare-top-p-value">0.9</span>
+                    </label>
+
+                    <input type="range" id="compare-top-p"
+                        min="0" max="1" step="0.05" value="0.9">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="compare-max-tokens">Max Tokens</label>
+
+                    <input type="number" id="compare-max-tokens"
+                        min="1" value="300">
+                </div>
+
+            </div>
+
+            <!-- Compare Button -->
+            <div class="prompt-footer">
+                <span>Both prompts will use the same model configuration.</span>
+
+                <button id="compare-btn" class="primary-btn">
+                    ⇄ Compare Responses
+                </button>
+            </div>
+
+            <!-- Comparison Results -->
+            <div class="comparison-results-section">
+
+                <div class="section-heading">
+                    <h2>Comparison Results</h2>
+                    <p>Analyze the responses and performance metrics.</p>
+                </div>
+
+                <div id="comparison-results" class="comparison-grid">
+
+                    <div class="panel empty-state">
+                        <h3>Response A</h3>
+                        <p>First AI response will appear here.</p>
+                    </div>
+
+                    <div class="panel empty-state">
+                        <h3>Response B</h3>
+                        <p>Second AI response will appear here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
-
-        <!-- Parameter Sweep -->
+        
+<!-- ================= PARAMETER SWEEP ================= -->
         <section id="sweep" class="page-section">
+
             <div class="section-heading">
                 <h2>Parameter Sweep</h2>
-                <p>Experiment with different model configurations.</p>
+                <p>Experiment with different model configurations and analyze their impact on AI responses.</p>
             </div>
 
-            <div class="panel">
-                <label for="sweep-prompt">Prompt</label>
+            <div class="panel prompt-panel">
+
+                <div class="panel-header">
+                    <h3>Prompt Configuration</h3>
+                    <span class="panel-tag">INPUT</span>
+                </div>
+
+                <!-- Prompt Technique and Template -->
+                <div class="template-selector">
+
+                    <div class="config-group">
+                        <label for="sweep-technique">Prompt Technique</label>
+
+                        <select id="sweep-technique">
+                            <option value="">Select a technique</option>
+                            <option value="Zero-shot">Zero-shot</option>
+                            <option value="Few-shot">Few-shot</option>
+                            <option value="Chain-of-thought">Chain-of-thought</option>
+                            <option value="Role-based">Role-based</option>
+                            <option value="Output-format control">Output-format control</option>
+                        </select>
+                    </div>
+
+                    <div class="config-group">
+                        <label for="sweep-template">Predefined Template</label>
+
+                        <select id="sweep-template" disabled>
+                            <option value="">Select a technique first</option>
+                        </select>
+                    </div>
+
+                    <div id="sweep-template-description" class="config-description">
+                        Select a technique to explore its templates.
+                    </div>
+
+                    <div id="sweep-template-variables" class="template-variables"></div>
+
+                </div>
+
+                <div class="config-divider"></div>
+
+                <!-- System Prompt -->
+                <label for="sweep-system-prompt">System Prompt</label>
+
+                <textarea id="sweep-system-prompt"
+                    placeholder="Define the AI's role and behavior..."></textarea>
+
+                <!-- User Prompt -->
+                <label for="sweep-prompt">User Prompt</label>
+
                 <textarea id="sweep-prompt"
-                    placeholder="Enter prompt for experiments..."></textarea>
+                    placeholder="Enter your prompt here..."></textarea>
 
-                <label for="sweep-parameter">Parameter to test</label>
-                <select id="sweep-parameter">
-                    <option value="temperature">Temperature</option>
-                    <option value="top_p">Top P</option>
-                </select>
-
-                <label for="sweep-values">Parameter values (comma separated)</label>
-                <input type="text" id="sweep-values"
-                    placeholder="0.2, 0.5, 0.7, 1.0">
-
-                <button id="sweep-btn" class="primary-btn">
-                    Run Experiments
-                </button>
-
-                <div id="sweep-results"></div>
             </div>
-        </section>
 
-        <!-- Prompt Library -->
+            <!-- Sweep Configuration -->
+            <div class="panel configuration-panel">
+
+                <div class="panel-header">
+                    <h3>Sweep Configuration</h3>
+                    <span class="panel-tag">EXPERIMENT</span>
+                </div>
+
+                <div class="config-group">
+                    <label for="sweep-model">AI Model</label>
+
+                    <select id="sweep-model">
+                        <option value="gemini">Gemini</option>
+                    </select>
+                </div>
+
+                <div class="config-divider"></div>
+
+                <div class="config-group">
+                    <label for="sweep-parameter">Parameter to Test</label>
+
+                    <select id="sweep-parameter">
+                        <option value="temperature">Temperature</option>
+                        <option value="top_p">Top P</option>
+                    </select>
+                </div>
+
+                <div class="config-group">
+                    <label for="sweep-values">Parameter Values (comma separated)</label>
+
+                    <input type="text" id="sweep-values"
+                        placeholder="0.2, 0.5, 0.7, 1.0">
+                    <small>Enter multiple values to compare different configurations.</small>
+                </div>
+
+                <div class="config-group">
+                    <label for="sweep-max-tokens">Max Tokens</label>
+
+                    <input type="number" id="sweep-max-tokens"
+                        min="1" value="300">
+                </div>
+
+                <div class="config-divider"></div>
+
+                <div class="prompt-footer">
+                    <span>Only the selected parameter will change between experiments.</span>
+
+                    <button id="sweep-btn" class="primary-btn">
+                        ⚙ Run Experiments
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Experiment Results -->
+            <div class="comparison-results-section">
+
+                <div class="section-heading">
+                    <h2>Experiment Results</h2>
+                    <p>Compare AI responses and performance across different parameter values.</p>
+                </div>
+
+                <div id="sweep-results">
+
+                    <div class="panel empty-state">
+                        <span>✧</span>
+                        <h3>No experiments yet</h3>
+                        <p>Configure your prompt and run experiments to see the results.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        <!-- ================= PROMPT LIBRARY ================= -->
         <section id="library" class="page-section">
+
             <div class="section-heading">
                 <h2>Prompt Library</h2>
                 <p>Manage saved prompts, templates and versions.</p>
             </div>
 
             <div class="panel">
+
                 <div class="panel-header">
                     <h3>Saved Prompts</h3>
+
                     <button id="add-prompt-btn" class="primary-btn">
                         + New Prompt
                     </button>
@@ -271,36 +585,48 @@
                     placeholder="Search saved prompts...">
 
                 <div id="prompt-list"></div>
+
             </div>
 
             <div class="panel">
                 <h3>Built-in Templates</h3>
                 <div id="template-list"></div>
             </div>
+
         </section>
 
-        <!-- History -->
+        <!-- ================= EXECUTION HISTORY ================= -->
         <section id="history" class="page-section">
+
             <div class="section-heading">
                 <h2>Execution History</h2>
                 <p>Review your previous prompt executions.</p>
             </div>
 
             <div class="panel">
+
                 <div class="panel-header">
                     <h3>Previous Executions</h3>
+
                     <button id="refresh-history" class="secondary-btn">
                         ↻ Refresh
                     </button>
                 </div>
 
                 <div id="history-list"></div>
+
             </div>
+
         </section>
 
     </main>
 </div>
 
+<!-- External Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+<!-- Application JavaScript -->
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
 <script src="js/playground.js"></script>
