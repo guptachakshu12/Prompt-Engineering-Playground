@@ -65,28 +65,28 @@ Experiment with different prompting strategies:
 📸 Application Screenshots
 
 
-Playground
+📸 Playground
 
 Prompt Input
 <img width="1917" height="963" alt="Screenshot 2026-12-17 113722" src="https://github.com/user-attachments/assets/bc41ef37-97ac-4699-b5cf-11a958e34ec5" />
 AI-Generated Response
 <img width="1917" height="743" alt="Screenshot 2026-12-17 113748" src="https://github.com/user-attachments/assets/24d294bb-9179-453e-b6a3-63069997beeb" />
 
-Comparison
+📸 Comparison
 
 Prompt Experiments (A/B)
 <img width="1917" height="922" alt="Screenshot 2026-12-17 113945" src="https://github.com/user-attachments/assets/d4abeef9-4312-4bcd-93b9-a46bd5fb81cc" />
 Comparative AI Results
 <img width="1917" height="910" alt="Screenshot 2026-12-17 114002" src="https://github.com/user-attachments/assets/a8d8e118-8b5d-4a08-8f1a-b465f06417ff" />
 
-Parameter Sweep
+📸 Parameter Sweep
 
 Experiment Configuration
 <img width="1916" height="916" alt="Screenshot 2026-12-17 114651" src="https://github.com/user-attachments/assets/57680df5-ce11-40de-8016-3b569785e0f1" />
 Parameter Sweep Results
 <img width="1916" height="927" alt="Screenshot 2026-12-17 114233" src="https://github.com/user-attachments/assets/01d19de2-3b18-4eda-aa04-2a9cdd695c14" />
 
-Execution History
+📸 Execution History
 <img width="1916" height="920" alt="Screenshot 2026-12-17 114328" src="https://github.com/user-attachments/assets/d6a286c5-f928-43f5-9098-4c83d0e9ff54" />
 
 
