@@ -64,11 +64,8 @@
         <!-- ================= PLAYGROUND ================= -->
         <section id="playground" class="page-section active">
 
-            <div class="section-heading">
-                <h2>Prompt Playground</h2>
-                <p>Design prompts and experiment with LLM parameters.</p>
-            </div>
 
+            <!-- Prompt Editor + Model Configuration -->
             <div class="workspace-grid">
 
                 <!-- Prompt Editor -->
@@ -126,42 +123,6 @@
                         </button>
                     </div>
 
-                </div>
-
-                <!-- AI Response -->
-                <div class="panel output-panel">
-
-                    <div class="panel-header">
-                        <h3>AI Response</h3>
-                        <span class="output-status">Ready</span>
-                    </div>
-
-                    <div id="output-content" class="output-content">
-                        <div class="empty-state">
-                            <span>✧</span>
-                            <h3>Your response will appear here</h3>
-                            <p>Enter a prompt and click Generate Response.</p>
-                        </div>
-                    </div>
-
-                    <div id="metrics-container" class="metrics-container">
-
-                        <div class="metric">
-                            <span>Latency</span>
-                            <strong id="latency">--</strong>
-                        </div>
-
-                        <div class="metric">
-                            <span>Tokens</span>
-                            <strong id="tokens">--</strong>
-                        </div>
-
-                        <div class="metric">
-                            <span>Execution ID</span>
-                            <strong id="execution-id">--</strong>
-                        </div>
-
-                    </div>
                 </div>
 
                 <!-- Model Configuration -->
@@ -239,18 +200,50 @@
                 </aside>
 
             </div>
+
+            <!-- AI Response: Full Width Below Both Panels -->
+            <div class="panel output-panel">
+
+                <div class="panel-header">
+                    <h3>AI Response</h3>
+                    <span class="output-status">Ready</span>
+                </div>
+
+                <div id="output-content" class="output-content">
+                    <div class="empty-state">
+                        <span>✧</span>
+                        <h3>Your response will appear here</h3>
+                        <p>Enter a prompt and click Generate Response.</p>
+                    </div>
+                </div>
+
+                <!-- Execution Metrics -->
+                <div id="metrics-container" class="metrics-container">
+
+                    <div class="metric">
+                        <span>Latency</span>
+                        <strong id="latency">--</strong>
+                    </div>
+
+                    <div class="metric">
+                        <span>Tokens</span>
+                        <strong id="tokens">--</strong>
+                    </div>
+
+                    <div class="metric">
+                        <span>Execution ID</span>
+                        <strong id="execution-id">--</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
 
         <!-- ================= COMPARE PROMPTS ================= -->
         <section id="comparison" class="page-section">
 
-            <div class="section-heading">
-                <h2>Compare Prompts</h2>
-                <p>
-                    Compare different prompting techniques using
-                    the same AI model and configuration.
-                </p>
-            </div>
 
             <!-- Prompt Editors -->
             <div class="comparison-grid">
@@ -294,7 +287,6 @@
                     <textarea id="compare-prompt-a"
                         placeholder="Enter your first prompt..."></textarea>
 
-                    <!-- Dynamic Variables for Prompt A -->
                     <div id="compare-variables-a" class="template-variables"></div>
 
                 </div>
@@ -338,7 +330,6 @@
                     <textarea id="compare-prompt-b"
                         placeholder="Enter your second prompt..."></textarea>
 
-                    <!-- Dynamic Variables for Prompt B -->
                     <div id="compare-variables-b" class="template-variables"></div>
 
                 </div>
@@ -424,14 +415,9 @@
             </div>
 
         </section>
-        
-<!-- ================= PARAMETER SWEEP ================= -->
-        <section id="sweep" class="page-section">
 
-            <div class="section-heading">
-                <h2>Parameter Sweep</h2>
-                <p>Experiment with different model configurations and analyze their impact on AI responses.</p>
-            </div>
+        <!-- ================= PARAMETER SWEEP ================= -->
+        <section id="sweep" class="page-section">
 
             <div class="panel prompt-panel">
 
@@ -562,14 +548,10 @@
 
             </div>
 
+        </section>
 
         <!-- ================= PROMPT LIBRARY ================= -->
         <section id="library" class="page-section">
-
-            <div class="section-heading">
-                <h2>Prompt Library</h2>
-                <p>Manage saved prompts, templates and versions.</p>
-            </div>
 
             <div class="panel">
 
@@ -598,10 +580,6 @@
         <!-- ================= EXECUTION HISTORY ================= -->
         <section id="history" class="page-section">
 
-            <div class="section-heading">
-                <h2>Execution History</h2>
-                <p>Review your previous prompt executions.</p>
-            </div>
 
             <div class="panel">
 
