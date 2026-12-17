@@ -244,3 +244,24 @@ def get_prompt_versions(prompt_id):
         "total_versions": len(versions),
         "versions": [dict(version) for version in versions]
     }), 200
+
+# GET: Retrieve built-in prompt templates
+@prompts_bp.route("/api/templates", methods=["GET"])
+def get_templates():
+    conn = get_db_connection()
+
+    try:
+        templates = conn.execute("""
+            SELECT *
+            FROM prompt_templates
+            ORDER BY category, name
+        """).fetchall()
+
+        return jsonify({
+            "success": True,
+            "total": len(templates),
+            "templates": [dict(template) for template in templates]
+        }), 200
+
+    finally:
+        conn.close()
