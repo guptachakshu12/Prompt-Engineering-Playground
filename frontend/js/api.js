@@ -142,8 +142,8 @@ async function getPromptVersions(id) {
 // 7. EXECUTION HISTORY
 // ======================================
 
-async function getExecutionHistory() {
-    return apiGet("/history");
+async function getExecutionHistory(page = 1, limit = 10) {
+    return apiGet(`/history?page=${page}&limit=${limit}`);
 }
 
 
@@ -173,6 +173,17 @@ async function importPrompts(payload) {
     return apiPost("/import", payload);
 }
 
+// delete one id
+async function deleteExecution(id) {
+    return apiDelete(`/history/${encodeURIComponent(id)}`);
+}
+
+
+// delete all id
+async function clearExecutionHistory() {
+    return apiDelete("/history");
+}
+
 
 // ======================================
 // MAKE FUNCTIONS AVAILABLE GLOBALLY
@@ -191,6 +202,8 @@ window.API = {
     deletePrompt,
     getPromptVersions,
     getExecutionHistory,
+    deleteExecution,
+    clearExecutionHistory,
     runParameterSweep,
     exportPrompts,
     importPrompts

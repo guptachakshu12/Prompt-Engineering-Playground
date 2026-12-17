@@ -104,3 +104,66 @@ def get_execution_history():
 
     finally:
         connection.close()
+
+
+# Delete one execution
+@history_bp.route("/api/history/<int:execution_id>", methods=["DELETE"])
+def delete_execution(execution_id):
+
+    connection = get_db_connection()
+
+    try:
+        cursor = connection.execute(
+            "DELETE FROM execution_history WHERE id = ?",
+            (execution_id,)
+        )
+
+        connection.commit()
+
+        if cursor.rowcount == 0:
+            return jsonify({
+                "success": False,
+                "error": "Execution not found."
+            }), 404
+
+        return jsonify({
+            "success": True,
+            "message": "Execution deleted successfully."
+        }), 200
+
+    except Exception:
+        connection.rollback()
+        return jsonify({
+            "success": False,
+            "error": "Failed to delete execution."
+        }), 500
+
+    finally:
+        connection.close()
+
+
+# Delete all executions
+@history_bp.route("/api/history", methods=["DELETE"])
+def clear_execution_history():
+
+    connection = get_db_connection()
+
+    try:
+        connection.execute("DELETE FROM execution_history")
+        connection.commit()
+
+        return jsonify({
+            "success": True,
+            "message": "Execution history cleared successfully."
+        }), 200
+
+    except Exception:
+        connection.rollback()
+        return jsonify({
+            "success": False,
+            "error": "Failed to clear execution history."
+        }), 500
+
+    finally:
+        connection.close()
+
